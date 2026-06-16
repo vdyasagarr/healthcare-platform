@@ -1,0 +1,69 @@
+spring:
+  application:
+    name: report-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/healthcare_reports?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+        show_sql: true
+    show-sql: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+      indent-output: true
+    deserialization:
+      fail-on-unknown-properties: false
+  sleuth:
+    enabled: false
+
+server:
+  port: 8083
+  servlet:
+    context-path: /api/v1
+  error:
+    include-stacktrace: always
+    include-message: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+eureka:
+  client:
+    enabled: false
+
+jwt:
+  secret: your-secret-key-for-local-development
+  expiration: 86400000
+
+user-service:
+  url: http://localhost:8081/api/v1
+
+appointment-service:
+  url: http://localhost:8082/api/v1
+
+aws:
+  s3:
+    bucket-name: healthcare-bucket-local
+  region: us-east-1
+
+logging:
+  level:
+    root: INFO
+    com.healthcare: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG

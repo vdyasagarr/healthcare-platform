@@ -1,0 +1,30 @@
+# Maven
+target/
+.m2/
+*.jar
+*.war
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Gradle (if needed)
+build/
+.gradle/
+
+# Logs
+logs/
+*.log
+
+# Environment
+.env
+.env.local
+*.properties.local
+
+# Docker
+docker-compose.override.yml

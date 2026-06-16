@@ -1,0 +1,833 @@
+{
+  "info": {
+    "name": "Healthcare Platform API",
+    "description": "Healthcare Microservices Platform - Complete API Testing Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{jwt_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "User Service (Port 8081)",
+      "item": [
+        {
+          "name": "1. Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"doctor@healthcare.com\",\n  \"password\": \"SecurePassword123!\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"phone\": \"+1-555-0123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "users"
+              ]
+            },
+            "description": "Register a new user (no auth required)"
+          },
+          "response": []
+        },
+        {
+          "name": "2. User Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"doctor@healthcare.com\",\n  \"password\": \"SecurePassword123!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Login and receive JWT token"
+          },
+          "response": []
+        },
+        {
+          "name": "3. Validate JWT Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/validate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "validate"
+              ]
+            },
+            "description": "Validate the JWT token"
+          },
+          "response": []
+        },
+        {
+          "name": "4. Get User by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            },
+            "description": "Get user by ID (requires auth)"
+          },
+          "response": []
+        },
+        {
+          "name": "5. Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "Get all users (ADMIN only)"
+          },
+          "response": []
+        },
+        {
+          "name": "6. Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"doctor.updated@healthcare.com\",\n  \"password\": \"NewSecurePassword123!\",\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Smith\",\n  \"phone\": \"+1-555-0456\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            },
+            "description": "Update user information"
+          },
+          "response": []
+        },
+        {
+          "name": "7. Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            },
+            "description": "Delete user (ADMIN only)"
+          },
+          "response": []
+        },
+        {
+          "name": "8. User Health Check",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_no_context}}/actuator/health",
+              "host": [
+                "{{base_url_no_context}}"
+              ],
+              "path": [
+                "actuator",
+                "health"
+              ]
+            },
+            "description": "Check user service health"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Appointment Service (Port 8082)",
+      "item": [
+        {
+          "name": "1. Create Appointment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": 1,\n  \"doctorId\": 2,\n  \"appointmentDateTime\": \"2026-06-25T14:30:00\",\n  \"notes\": \"Regular checkup\"\n}"
+            },
+            "url": {
+              "raw": "{{appointment_base_url}}/appointments",
+              "host": [
+                "{{appointment_base_url}}"
+              ],
+              "path": [
+                "appointments"
+              ]
+            },
+            "description": "Create a new appointment"
+          },
+          "response": []
+        },
+        {
+          "name": "2. Get Appointment by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{appointment_base_url}}/appointments/1",
+              "host": [
+                "{{appointment_base_url}}"
+              ],
+              "path": [
+                "appointments",
+                "1"
+              ]
+            },
+            "description": "Get appointment by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "3. Get Appointments by Patient",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{appointment_base_url}}/appointments/patient/1",
+              "host": [
+                "{{appointment_base_url}}"
+              ],
+              "path": [
+                "appointments",
+                "patient",
+                "1"
+              ]
+            },
+            "description": "Get all appointments for a specific patient"
+          },
+          "response": []
+        },
+        {
+          "name": "4. Get Appointments by Doctor",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{appointment_base_url}}/appointments/doctor/2",
+              "host": [
+                "{{appointment_base_url}}"
+              ],
+              "path": [
+                "appointments",
+                "doctor",
+                "2"
+              ]
+            },
+            "description": "Get all appointments for a specific doctor"
+          },
+          "response": []
+        },
+        {
+          "name": "5. Get Appointments by Date Range",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{appointment_base_url}}/appointments/date-range?startDate=2026-06-01T00:00:00&endDate=2026-06-30T23:59:59",
+              "host": [
+                "{{appointment_base_url}}"
+              ],
+              "path": [
+                "appointments",
+                "date-range"
+              ],
+              "query": [
+                {
+                  "key": "startDate",
+                  "value": "2026-06-01T00:00:00"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2026-06-30T23:59:59"
+                }
+              ]
+            },
+            "description": "Get appointments within a date range"
+          },
+          "response": []
+        },
+        {
+          "name": "6. Update Appointment",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": 1,\n  \"doctorId\": 2,\n  \"appointmentDateTime\": \"2026-06-26T15:00:00\",\n  \"notes\": \"Rescheduled checkup\"\n}"
+            },
+            "url": {
+              "raw": "{{appointment_base_url}}/appointments/1",
+              "host": [
+                "{{appointment_base_url}}"
+              ],
+              "path": [
+                "appointments",
+                "1"
+              ]
+            },
+            "description": "Update appointment details"
+          },
+          "response": []
+        },
+        {
+          "name": "7. Cancel Appointment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{appointment_base_url}}/appointments/1/cancel",
+              "host": [
+                "{{appointment_base_url}}"
+              ],
+              "path": [
+                "appointments",
+                "1",
+                "cancel"
+              ]
+            },
+            "description": "Cancel an appointment"
+          },
+          "response": []
+        },
+        {
+          "name": "8. Delete Appointment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{appointment_base_url}}/appointments/1",
+              "host": [
+                "{{appointment_base_url}}"
+              ],
+              "path": [
+                "appointments",
+                "1"
+              ]
+            },
+            "description": "Delete appointment (ADMIN only)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Report Service (Port 8083)",
+      "item": [
+        {
+          "name": "1. Create Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentId\": 1,\n  \"patientId\": 1,\n  \"doctorId\": 2,\n  \"diagnosis\": \"Patient presents with mild hypertension. Recommended lifestyle changes and further monitoring required.\",\n  \"prescription\": \"Lisinopril 10mg once daily, Metoprolol 25mg twice daily\",\n  \"notes\": \"Follow-up visit in 3 months\"\n}"
+            },
+            "url": {
+              "raw": "{{report_base_url}}/reports",
+              "host": [
+                "{{report_base_url}}"
+              ],
+              "path": [
+                "reports"
+              ]
+            },
+            "description": "Create a new medical report (DOCTOR only)"
+          },
+          "response": []
+        },
+        {
+          "name": "2. Get Report by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{report_base_url}}/reports/1",
+              "host": [
+                "{{report_base_url}}"
+              ],
+              "path": [
+                "reports",
+                "1"
+              ]
+            },
+            "description": "Get report by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "3. Get Reports by Patient",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{report_base_url}}/reports/patient/1",
+              "host": [
+                "{{report_base_url}}"
+              ],
+              "path": [
+                "reports",
+                "patient",
+                "1"
+              ]
+            },
+            "description": "Get all reports for a specific patient"
+          },
+          "response": []
+        },
+        {
+          "name": "4. Get Reports by Doctor",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{report_base_url}}/reports/doctor/2",
+              "host": [
+                "{{report_base_url}}"
+              ],
+              "path": [
+                "reports",
+                "doctor",
+                "2"
+              ]
+            },
+            "description": "Get all reports created by a specific doctor"
+          },
+          "response": []
+        },
+        {
+          "name": "5. Get Reports by Date Range",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{report_base_url}}/reports/date-range?startDate=2026-06-01T00:00:00&endDate=2026-06-30T23:59:59",
+              "host": [
+                "{{report_base_url}}"
+              ],
+              "path": [
+                "reports",
+                "date-range"
+              ],
+              "query": [
+                {
+                  "key": "startDate",
+                  "value": "2026-06-01T00:00:00"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2026-06-30T23:59:59"
+                }
+              ]
+            },
+            "description": "Get reports created within a date range"
+          },
+          "response": []
+        },
+        {
+          "name": "6. Update Report",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentId\": 1,\n  \"patientId\": 1,\n  \"doctorId\": 2,\n  \"diagnosis\": \"Updated diagnosis: Patient presents with mild hypertension. Recommended medication adjustment.\",\n  \"prescription\": \"Lisinopril 20mg once daily\",\n  \"notes\": \"Updated follow-up visit in 2 months\"\n}"
+            },
+            "url": {
+              "raw": "{{report_base_url}}/reports/1",
+              "host": [
+                "{{report_base_url}}"
+              ],
+              "path": [
+                "reports",
+                "1"
+              ]
+            },
+            "description": "Update report (only in DRAFT status)"
+          },
+          "response": []
+        },
+        {
+          "name": "7. Publish Report",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{report_base_url}}/reports/1/publish",
+              "host": [
+                "{{report_base_url}}"
+              ],
+              "path": [
+                "reports",
+                "1",
+                "publish"
+              ]
+            },
+            "description": "Publish report and generate PDF (uploads to S3)"
+          },
+          "response": []
+        },
+        {
+          "name": "8. Download Report PDF",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{report_base_url}}/reports/1/pdf",
+              "host": [
+                "{{report_base_url}}"
+              ],
+              "path": [
+                "reports",
+                "1",
+                "pdf"
+              ]
+            },
+            "description": "Download report as PDF"
+          },
+          "response": []
+        },
+        {
+          "name": "9. Delete Report",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{report_base_url}}/reports/1",
+              "host": [
+                "{{report_base_url}}"
+              ],
+              "path": [
+                "reports",
+                "1"
+              ]
+            },
+            "description": "Delete report (ADMIN only)"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "jwt_token",
+      "value": "your_jwt_token_here",
+      "type": "string"
+    },
+    {
+      "key": "base_url",
+      "value": "http://localhost:8081/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "base_url_no_context",
+      "value": "http://localhost:8081",
+      "type": "string"
+    },
+    {
+      "key": "appointment_base_url",
+      "value": "http://localhost:8082/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "report_base_url",
+      "value": "http://localhost:8083/api/v1",
+      "type": "string"
+    }
+  ]
+}

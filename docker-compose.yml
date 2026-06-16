@@ -1,0 +1,146 @@
+version: '3.9'
+
+services:
+  # MySQL Databases
+  mysql-users:
+    image: mysql:8.0
+    container_name: mysql-users
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: healthcare_users
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-users-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  mysql-appointments:
+    image: mysql:8.0
+    container_name: mysql-appointments
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: healthcare_appointments
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-appointments-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  mysql-reports:
+    image: mysql:8.0
+    container_name: mysql-reports
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: healthcare_reports
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql-reports-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  # Eureka Service Registry
+  eureka-server:
+    image: openjdk:17-jdk-slim
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    volumes:
+      - ./eureka-server/target/eureka-server.jar:/app/eureka-server.jar
+    command: java -jar /app/eureka-server.jar
+    environment:
+      - EUREKA_PORT=8761
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8761/eureka/apps"]
+      timeout: 3s
+      retries: 10
+
+  # User Service
+  user-service:
+    build:
+      context: .
+      dockerfile: user-service/Dockerfile
+    container_name: user-service
+    ports:
+      - "8081:8081"
+    environment:
+      - DB_USERNAME=root
+      - DB_PASSWORD=password
+      - EUREKA_URI=http://eureka-server:8761/eureka
+      - JWT_SECRET=your-secret-key-change-in-production
+    depends_on:
+      mysql-users:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/actuator/health"]
+      timeout: 3s
+      retries: 10
+
+  # Appointment Service
+  appointment-service:
+    build:
+      context: .
+      dockerfile: appointment-service/Dockerfile
+    container_name: appointment-service
+    ports:
+      - "8082:8082"
+    environment:
+      - DB_USERNAME=root
+      - DB_PASSWORD=password
+      - EUREKA_URI=http://eureka-server:8761/eureka
+      - JWT_SECRET=your-secret-key-change-in-production
+    depends_on:
+      mysql-appointments:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      user-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8082/actuator/health"]
+      timeout: 3s
+      retries: 10
+
+  # Report Service
+  report-service:
+    build:
+      context: .
+      dockerfile: report-service/Dockerfile
+    container_name: report-service
+    ports:
+      - "8083:8083"
+    environment:
+      - DB_USERNAME=root
+      - DB_PASSWORD=password
+      - EUREKA_URI=http://eureka-server:8761/eureka
+      - JWT_SECRET=your-secret-key-change-in-production
+      - AWS_S3_BUCKET=healthcare-bucket
+      - AWS_REGION=us-east-1
+    depends_on:
+      mysql-reports:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      user-service:
+        condition: service_healthy
+      appointment-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8083/actuator/health"]
+      timeout: 3s
+      retries: 10
+
+volumes:
+  mysql-users-data:
+  mysql-appointments-data:
+  mysql-reports-data:

@@ -1,0 +1,93 @@
+spring:
+  application:
+    name: report-service
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:mysql://localhost:3306/healthcare_reports?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+        show_sql: false
+    show-sql: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+      indent-output: true
+    deserialization:
+      fail-on-unknown-properties: false
+  sleuth:
+    opentelemetry:
+      enabled: true
+    propagation-keys: X-Correlation-ID
+    trace-id128: false
+
+server:
+  port: 8083
+  servlet:
+    context-path: /api/v1
+  error:
+    include-stacktrace: on_param
+    include-message: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 30
+    lease-expiration-duration-in-seconds: 90
+
+jwt:
+  secret: ${JWT_SECRET:your-secret-key-change-in-production}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+aws:
+  s3:
+    bucket-name: ${AWS_S3_BUCKET:healthcare-bucket}
+  region: ${AWS_REGION:us-east-1}
+
+logging:
+  level:
+    root: INFO
+    com.healthcare: DEBUG
+    org.springframework.web: INFO
+    org.springframework.security: INFO
+    org.hibernate.SQL: DEBUG
+  file:
+    name: logs/${spring.application.name}.log
+    max-size: 10MB
+    max-history: 30
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+otel:
+  exporter:
+    otlp:
+      endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4317}
+  sdk:
+    trace:
+      sampler: parentbased_always_on
+  resource:
+    attributes: service.name=${spring.application.name},service.version=1.0.0

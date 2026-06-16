@@ -1,0 +1,76 @@
+name: Feature Request
+description: Suggest an idea for improvement
+title: "[FEATURE] "
+labels: ["enhancement"]
+assignees:
+  - vdyasagarr
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for suggesting a feature! Please provide details about your idea.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Feature Description
+      description: Clear description of the feature
+      placeholder: "It would be helpful if..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use Case
+      description: Explain the use case and benefits
+      placeholder: "This feature would..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: How do you think this could be implemented
+      placeholder: "The implementation could..."
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternative Solutions
+      description: Other solutions you've considered
+      placeholder: "Another approach could be..."
+
+  - type: dropdown
+    id: service
+    attributes:
+      label: Relevant Service
+      options:
+        - User Service
+        - Appointment Service
+        - Report Service
+        - All Services
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Low
+        - Medium
+        - High
+        - Critical
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      description: Any other context or screenshots
+      placeholder: "Additional info..."
