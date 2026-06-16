@@ -28,3 +28,6 @@ logs/
 
 # Docker
 docker-compose.override.yml
+
+GITHUB_SETUP_COMPLETE.md
+GITHUB_SETUP_GUIDE.md
