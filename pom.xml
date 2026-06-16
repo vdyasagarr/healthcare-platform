@@ -185,7 +185,7 @@
         <dependency>
             <groupId>io.opentelemetry.semconv</groupId>
             <artifactId>opentelemetry-semconv</artifactId>
-            <version>1.23.1-alpha</version>
+            <version>1.41.1</version>
         </dependency>
 
         <!-- Jackson for JSON processing -->
